@@ -1,0 +1,73 @@
+# Example Configuration for Universal Chat Bot
+
+bot:
+  id: "universal_bot"
+  name: "Universal Chat Bot"
+
+# Target chat application window settings
+window:
+  # Window title to search for (partial match by default)
+  title: "WeChat"
+  # Set to true for exact title matching
+  exact_match: false
+
+# UI regions configuration (in pixels)
+# You need to measure these regions for your specific chat application
+regions:
+  # Chat window regions
+  chat_window:
+    # Message display area [x, y, width, height]
+    message: [100, 100, 500, 400]
+    # Message input field [x, y, width, height]
+    input: [100, 520, 500, 80]
+    # Send button position [x, y]
+    send_button: [620, 540]
+  
+  # Message/contact list region
+  message_list:
+    # List area [x, y, width, height]
+    list: [10, 100, 80, 500]
+  
+  # User profile card region
+  user_profile:
+    # Profile card area [x, y, width, height]
+    profile: [700, 100, 300, 400]
+
+# Template images for recognition (optional)
+templates:
+  # template_name: "path/to/template/image.png"
+  # send_button: "templates/send_button.png"
+  # chat_icon: "templates/chat_icon.png"
+
+# OneBot protocol server settings
+onebot:
+  # HTTP API server
+  http:
+    enabled: true
+    host: "0.0.0.0"
+    port: 5700
+  
+  # WebSocket server
+  websocket:
+    enabled: true
+    host: "0.0.0.0"
+    port: 6700
+
+# Image recognition settings
+recognition:
+  # OCR language (supports: eng, chi_sim, chi_tra, jpn, etc.)
+  # Multiple languages can be combined with '+'
+  ocr_lang: "eng+chi_sim"
+  
+  # Template matching threshold (0.0 to 1.0)
+  template_threshold: 0.8
+
+# Input simulation settings
+input:
+  # Pause duration between actions (in seconds)
+  pause: 0.1
+
+# Logging settings
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
